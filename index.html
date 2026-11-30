@@ -1,13 +1,50 @@
 ---
 layout: default
-title: Blog
-heading: Journals
+title: Huang's Content
 ---
-<ul class="cards">
-  <li><a href="https://www.science.org/">Science</a></li>
-  <li><a href="https://www.nature.com/">Nature</a></li>
-  <li><a href="https://www.nature.com/nchem/">Nature Chemistry</a></li>
-  <li><a href="https://pubs.acs.org/journal/jacsat">JACS</a></li>
-  <li><a href="https://pubs.acs.org/journal/accacs">ACS Catalysis</a></li>
-  <li><a href="https://pubs.acs.org/journal/chreay">Chemical Reviews</a></li>
+<section class="hero">
+  <p class="eyebrow">University of Michigan · Ann Arbor</p>
+  <h1>Alexander Huang</h1>
+  <p class="lead">Mechanical Engineering undergrad (minor in Computer Science) doing research at the intersection of engineering and cell biology.</p>
+  <p class="cta">
+    <a class="btn primary" href="{{ '/resume.html' | relative_url }}">View resume</a>
+    <a class="btn" href="{{ '/projects.html' | relative_url }}">See projects</a>
+    <a class="btn" href="mailto:{{ site.email }}">Email me</a>
+  </p>
+</section>
+
+<h2>Research</h2>
+<div class="panel">
+  <p>I work in <strong>Prof. Allen Liu's lab</strong> at Michigan on synthetic cell engineering. My day-to-day involves protein expression and confocal imaging, and I'm a co-author on a <em>Nature Communications</em> paper from this work.</p>
+  <ul class="tags">
+    <li>Synthetic cells</li>
+    <li>Protein expression</li>
+    <li>Confocal imaging</li>
+  </ul>
+  <p class="small">Full details and the publication are on my <a href="{{ '/resume.html' | relative_url }}">resume</a>.</p>
+</div>
+
+<h2>Beyond the lab</h2>
+<div class="panel">
+  <p>I write code (mostly on <a href="{{ site.github }}">GitHub</a>) and I keep a running list of albums I've rated, {{ site.data.albums | size }} so far.</p>
+</div>
+
+<h2>Recently rated</h2>
+<ul class="album-grid">
+  {% assign recent = site.data.albums | reverse | slice: 0, 6 %}
+  {% for a in recent %}
+    {% capture slug %}{{ a.artist | slugify }}-{{ a.album | slugify }}{% endcapture %}
+    <li class="album-card">
+      <div class="cover">
+        <img src="{{ '/album-covers/' | append: slug | append: '.jpg' | relative_url }}"
+             alt="{{ a.album | escape }} cover" loading="lazy"
+             onerror="this.parentNode.classList.add('no-cover');this.remove()">
+        <span class="placeholder" aria-hidden="true">♪</span>
+        <span class="badge">{{ a.rating }}</span>
+      </div>
+      <div class="album">{{ a.album }}</div>
+      <div class="artist">{{ a.artist }}</div>
+    </li>
+  {% endfor %}
 </ul>
+<p><a href="{{ '/albums.html' | relative_url }}">See all albums →</a></p>

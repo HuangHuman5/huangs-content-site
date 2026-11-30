@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title and page.title != site.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != '/' and page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav" aria-label="Main">
+      {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
 
-<div class="header"><h1>{{ page.heading | default: page.title }}</h1></div>
+  <main class="container">
+    {% unless page.url == '/' %}
+      <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+    {% endunless %}
+    {{ content }}
+  </main>
 
-<div class="nav">
-  <a href="{{ '/' | relative_url }}">Home</a>
-  <a href="{{ '/resume.html' | relative_url }}">Resume</a>
-  <a href="{{ '/projects.html' | relative_url }}">Projects</a>
-  <a href="{{ '/albums.html' | relative_url }}">Albums</a>
-  <a href="{{ '/resources.html' | relative_url }}">Resources</a>
-  <a href="{{ '/blog.html' | relative_url }}">Blog</a>
-  <a href="{{ '/contact.html' | relative_url }}">Contact</a>
-</div>
-
-<div class="container">
-{{ content }}
-</div>
-
-<div class="footer">© 2026 Huang's Content</div>
+  <footer class="footer">
+    <a href="{{ site.github }}">GitHub</a> · <a href="mailto:{{ site.email }}">Email</a>
+  </footer>
 </body>
 </html>

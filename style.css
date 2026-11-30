@@ -89,3 +89,18 @@ ol.pubs li { margin: 12px 0; }
   .hero h1 { font-size: 30px; }
   .album-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Home */
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 8px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.btn {
+  display: inline-block; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border);
+}
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; box-shadow: var(--shadow); }
+.panel p { margin: 0 0 10px; }
+.panel p:last-child { margin-bottom: 0; }
+ul.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+ul.tags li { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }

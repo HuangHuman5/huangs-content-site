@@ -1,67 +1,43 @@
----
-layout: default
-title: Albums
----
-<p class="small"><span id="album-count">{{ site.data.albums | size }}</span> of {{ site.data.albums | size }} albums shown</p>
+#!/usr/bin/env python3
+"""Download album covers into album-covers/ using the iTunes Search API (no key needed).
+Run from the site root:  python3 fetch_covers.py
+Filenames match the layout: <artist-slug>-<album-slug>.jpg
+"""
+import csv, json, re, sys, time, urllib.parse, urllib.request
+from pathlib import Path
 
-<div class="album-tools">
-  <input id="album-search" type="search" placeholder="Search albums or artists…" aria-label="Search albums">
-  <select id="album-sort" aria-label="Sort albums">
-    <option value="index">CSV order</option>
-    <option value="rating">Rating (high to low)</option>
-    <option value="album">Album (A–Z)</option>
-    <option value="artist">Artist (A–Z)</option>
-  </select>
-</div>
+def slug(s):  # mirrors Jekyll's slugify
+    return re.sub(r"[\W_]+", "-", s.lower()).strip("-")
 
-<ul class="album-grid" id="album-grid">
-  {% for a in site.data.albums %}
-    {% capture slug %}{{ a.artist | slugify }}-{{ a.album | slugify }}{% endcapture %}
-    <li class="album-card"
-        data-index="{{ forloop.index }}"
-        data-rating="{{ a.rating }}"
-        data-album="{{ a.album | downcase | escape }}"
-        data-artist="{{ a.artist | downcase | escape }}">
-      <div class="cover">
-        <img src="{{ '/album-covers/' | append: slug | append: '.jpg' | relative_url }}"
-             alt="{{ a.album | escape }} cover" loading="lazy"
-             onerror="this.parentNode.classList.add('no-cover');this.remove()">
-        <span class="placeholder" aria-hidden="true">♪</span>
-        <span class="badge">{{ a.rating }}</span>
-      </div>
-      <div class="album">{{ a.album }}</div>
-      <div class="artist">{{ a.artist }}</div>
-    </li>
-  {% endfor %}
-</ul>
+def norm(s): return re.sub(r"[\W_]+", " ", s.lower()).strip()
 
-<script>
-(function () {
-  var grid = document.getElementById('album-grid');
-  var cards = Array.prototype.slice.call(grid.children);
-  var search = document.getElementById('album-search');
-  var sort = document.getElementById('album-sort');
-  var count = document.getElementById('album-count');
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    return urllib.request.urlopen(req, timeout=20).read()
 
-  function num(c) { var n = parseFloat(c.dataset.rating); return isNaN(n) ? -Infinity : n; }
-  var cmp = {
-    index: function (a, b) { return a.dataset.index - b.dataset.index; },
-    rating: function (a, b) { return num(b) - num(a) || a.dataset.index - b.dataset.index; },
-    album: function (a, b) { return a.dataset.album.localeCompare(b.dataset.album); },
-    artist: function (a, b) { return a.dataset.artist.localeCompare(b.dataset.artist) || a.dataset.album.localeCompare(b.dataset.album); }
-  };
+out = Path("album-covers"); out.mkdir(exist_ok=True)
+rows = list(csv.DictReader(open("_data/albums.csv", encoding="utf-8")))
+missing = []
+for r in rows:
+    album, artist = r["album"].strip(), r["artist"].strip()
+    dest = out / f"{slug(artist)}-{slug(album)}.jpg"
+    if dest.exists():
+        continue
+    q = urllib.parse.urlencode({"term": f"{artist} {album}", "entity": "album", "limit": 8})
+    try:
+        results = json.loads(fetch(f"https://itunes.apple.com/search?{q}"))["results"]
+        best = next((x for x in results if norm(album) in norm(x["collectionName"])
+                     and norm(artist.split(",")[0]) in norm(x["artistName"])), None) \
+               or next((x for x in results if norm(album) in norm(x["collectionName"])), None)
+        if not best:
+            raise LookupError("no match")
+        img = best["artworkUrl100"].replace("100x100bb", "600x600bb")
+        dest.write_bytes(fetch(img))
+        print("ok  ", dest.name)
+    except Exception as e:
+        print("MISS", artist, "-", album, f"({e})")
+        missing.append(f"{artist} - {album}")
+    time.sleep(3)  # iTunes API rate limit is ~20 requests/min
 
-  function update() {
-    var q = search.value.trim().toLowerCase(), shown = 0;
-    cards.sort(cmp[sort.value]).forEach(function (c) {
-      var hit = !q || c.dataset.album.indexOf(q) > -1 || c.dataset.artist.indexOf(q) > -1;
-      c.hidden = !hit;
-      if (hit) shown++;
-      grid.appendChild(c);
-    });
-    count.textContent = shown;
-  }
-  search.addEventListener('input', update);
-  sort.addEventListener('change', update);
-})();
-</script>
+if missing:
+    print(f"\n{len(missing)} not found; drop images in album-covers/ manually using the filename pattern.")
