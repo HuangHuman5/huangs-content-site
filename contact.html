@@ -2,9 +2,15 @@
 layout: default
 title: Contact
 ---
-<img class="contact-photo" src="{{ '/website-contact-photo.jpg' | relative_url }}" alt="Contact Photo">
-<ul class="cards">
-  <li>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-  <li>GitHub: <a href="{{ site.github }}">HuangHuman5</a></li>
-  <li>Location: Shanghai, China</li>
-</ul>
+<div class="contact">
+  <img class="contact-photo" src="{{ '/website-contact-photo.jpg' | relative_url }}" alt="Contact Photo">
+  <div class="contact-info">
+    <h2>Alexander Huang</h2>
+    <p class="small">Mechanical Engineering · University of Michigan</p>
+    <ul class="cards">
+      <li>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li>GitHub: <a href="{{ site.github }}">HuangHuman5</a></li>
+      <li>Location: Shanghai, China</li>
+    </ul>
+  </div>
+</div>

@@ -123,9 +123,21 @@ ul.tags li { background: var(--bg); border: 1px solid var(--border); border-radi
 }
 .theme-toggle:hover { border-color: var(--accent); }
 
-/* Contact photo */
+/* Contact page */
+.contact { display: flex; align-items: center; gap: 32px; margin-top: 8px; }
 .contact-photo {
-  display: block; width: 180px; height: 180px; max-width: 100%;
-  object-fit: cover; border-radius: 50%;
-  margin: 0 0 20px; box-shadow: var(--shadow);
+  flex: 0 0 auto; width: 220px; height: 220px;
+  object-fit: cover; object-position: center top;
+  border-radius: 50%;
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+}
+.contact-info { flex: 1 1 auto; min-width: 0; }
+.contact-info h2 { margin: 0 0 2px; font-size: 26px; letter-spacing: -.02em; }
+.contact-info .small { margin: 0 0 14px; }
+.contact-info ul.cards li:first-child { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .contact { flex-direction: column; text-align: center; gap: 20px; }
+  .contact-photo { width: 180px; height: 180px; }
 }
