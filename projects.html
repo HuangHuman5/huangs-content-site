@@ -1,0 +1,13 @@
+---
+layout: default
+title: Projects
+---
+<p>My code lives on <a href="{{ site.github }}">GitHub</a>. Edit <code>_data/projects.yml</code> to change this list.</p>
+<ul class="cards">
+{% for p in site.data.projects %}
+  <li>
+    <a href="{{ p.url }}"><strong>{{ p.name }}</strong></a>
+    <div class="small">{{ p.description }}</div>
+  </li>
+{% endfor %}
+</ul>

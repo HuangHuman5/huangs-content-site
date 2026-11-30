@@ -1,30 +1,16 @@
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Huang's Content</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+---
+layout: default
+title: Huang's Content
+heading: Huang's Content
+---
+<h2>Welcome</h2>
+<p>I'm Alexander Huang, a Mechanical Engineering undergraduate at the University of Michigan (minor in Computer Science). I do research on synthetic cell engineering, protein expression, and confocal imaging in Prof. Allen Liu's lab, and I'm a co-author on a <em>Nature Communications</em> paper.</p>
 
-<div class="header"><h1>Huang's Content</h1></div>
-
-<div class="nav">
-  <a href="index.html">Home</a>
-  <a href="resources.html">Resources</a>
-  <a href="blog.html">Blog</a>
-  <a href="albums.html">Albums</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<div class="container">
-  <h2>Welcome</h2>
-  <p>This site is currently under construction.</p>
-</div>
-
-<div class="footer">© 2026 Huang's Content</div>
-</body>
-</html>
+<h2>Explore</h2>
+<ul>
+  <li><a href="{{ '/resume.html' | relative_url }}">Resume</a>: education, research, publications, skills</li>
+  <li><a href="{{ '/projects.html' | relative_url }}">Projects</a>: code on GitHub</li>
+  <li><a href="{{ '/albums.html' | relative_url }}">Albums</a>: {{ site.data.albums | size }} albums I've rated</li>
+  <li><a href="{{ '/resources.html' | relative_url }}">Resources</a> and <a href="{{ '/blog.html' | relative_url }}">Blog</a>: chemistry links and journals</li>
+  <li><a href="{{ site.github }}">GitHub</a></li>
+</ul>

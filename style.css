@@ -1,150 +1,66 @@
-/* ---------------------------------------------------------
-   TOKENS
---------------------------------------------------------- */
-:root{
-  --paper:        #F3EEE3;
-  --paper-raised: #EAE2CE;
-  --ink:          #211D18;
-  --ink-soft:     #59544C;
-  --ink-faint:    #8A8376;
-  --line:         #D9D0BC;
-  --gold:         #A9762F;
-  --gold-deep:    #7E5A22;
-  --rust:         #793526;
-
-  --serif: "Fraunces", Georgia, serif;
-  --sans:  "Work Sans", -apple-system, "Segoe UI", sans-serif;
-}
-
-*{ box-sizing: border-box; }
-
 body {
   margin: 0;
-  font-family: var(--sans);
-  color: var(--ink);
-  background: var(--paper);
-  -webkit-font-smoothing: antialiased;
+  font-family: 'Roboto', Arial, sans-serif;
+  color: #202124;
+  line-height: 1.5;
 }
 
-/* ---------------------------------------------------------
-   HEADER + NAV
---------------------------------------------------------- */
-.header {
-  text-align: center;
-  padding: 48px 24px 12px;
-}
-
-.header h1 {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-size: clamp(2rem, 5vw, 2.6rem);
-  letter-spacing: -0.01em;
-  margin: 0;
-}
+.header { text-align: center; padding: 30px 0 10px; }
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 30px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 16px;
-  margin-bottom: 8px;
+  gap: 8px 30px;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0 10px 10px;
 }
+.nav a { text-decoration: none; color: #5f6368; font-size: 14px; }
+.nav a:hover { color: #1a73e8; }
 
-.nav a {
-  text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  transition: color 0.2s ease;
+.container { max-width: 720px; margin: auto; padding: 20px; }
+
+a { color: #1a73e8; }
+
+h2 { font-weight: 400; border-bottom: 1px solid #e0e0e0; margin-top: 32px; }
+
+ul { list-style: none; padding: 0; }
+li { margin: 10px 0; }
+
+.small { font-size: 13px; color: #5f6368; }
+
+/* Resume */
+.entry { margin-bottom: 18px; }
+.entry-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.entry-head span { color: #5f6368; font-size: 14px; }
+ul.bullets { list-style: disc; padding-left: 20px; }
+ul.bullets li { margin: 4px 0; }
+ol.pubs li { margin: 12px 0; }
+
+/* Projects */
+ul.cards li { border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; }
+
+/* Albums */
+#album-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font: inherit;
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  margin: 8px 0 0;
 }
+ul.albums li { margin: 6px 0; }
+.album { font-weight: 500; }
+.artist { color: #5f6368; }
+.artist::before { content: "· "; }
 
-.nav a:hover {
-  color: var(--gold-deep);
-}
+.footer { text-align: center; margin: 60px 0 20px; font-size: 12px; color: #5f6368; }
 
-/* ---------------------------------------------------------
-   CONTAINER + CONTENT
---------------------------------------------------------- */
-.container {
-  max-width: 720px;
-  margin: auto;
-  padding: 40px 24px 100px;
-}
-
-h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.4rem;
-  margin: 0 0 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-p {
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-li {
-  border-bottom: 1px solid var(--line);
-}
-
-li a {
-  display: block;
-  padding: 14px 4px;
-  text-decoration: none;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.02rem;
-  transition: color 0.2s ease;
-}
-
-li a:hover {
-  color: var(--gold-deep);
-}
-
-/* ---------------------------------------------------------
-   FOOTER
---------------------------------------------------------- */
-.footer {
-  text-align: center;
-  margin: 60px 0 20px;
-  font-size: 12px;
-  color: var(--ink-faint);
-}
-
-/* ---------------------------------------------------------
-   SIDENAV (unused currently, kept for future use)
---------------------------------------------------------- */
+/* Unused in current pages; kept from original */
 .sidenav {
-  height: 100%;
-  width: 160px;
-  position: fixed;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  background-color: var(--ink);
-  overflow-x: hidden;
-  padding-top: 20px;
+  height: 100%; width: 160px; position: fixed; z-index: 1; top: 0; left: 0;
+  background-color: #111; overflow-x: hidden; padding-top: 20px;
 }
-
-.sidenav a {
-  padding: 6px 8px 6px 16px;
-  text-decoration: none;
-  font-size: 25px;
-  color: var(--ink-faint);
-  display: block;
-}
-
-.sidenav a:hover {
-  color: var(--paper);
-}
+.sidenav a { padding: 6px 8px 6px 16px; text-decoration: none; font-size: 25px; color: #818181; display: block; }
+.sidenav a:hover { color: #f1f1f1; }

@@ -1,42 +1,7 @@
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-  .contact-photo{
-    display:block;
-    width:220px;
-    height:220px;
-    object-fit:cover;
-    border-radius:2px;
-    margin:0 auto 32px;
-    border:1.5px solid var(--ink);
-  }
-</style>
-</head>
-<body>
-
-<div class="header"><h1>Contact</h1></div>
-
-<div class="nav">
-  <a href="index.html">Home</a>
-  <a href="resources.html">Resources</a>
-  <a href="blog.html">Blog</a>
-  <a href="albums.html">Albums</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<div class="container">
-  <img src="website-contact-photo.jpg" alt="Photo of Huang" class="contact-photo">
-  <p>Email: example@email.com</p>
-  <p>Location: Shanghai, China</p>
-</div>
-
-<div class="footer">© 2026 Huang's Content</div>
-</body>
-</html>
+---
+layout: default
+title: Contact
+---
+<p>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<p>GitHub: <a href="{{ site.github }}">HuangHuman5</a></p>
+<p>Location: Shanghai, China</p>

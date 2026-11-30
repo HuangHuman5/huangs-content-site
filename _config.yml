@@ -1,2 +1,12 @@
 theme: jekyll-theme-minimal
-title: Huang Content
+title: Huang's Content
+description: Alexander Huang - research, projects, and music ratings
+baseurl: "/huangs-content-site"
+url: "https://huanghuman5.github.io"
+
+# Links used across the site (edit here)
+github: "https://github.com/HuangHuman5"
+email: "huangalj@umich.edu"
+
+exclude:
+  - README.md
