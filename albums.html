@@ -1,38 +1,34 @@
----
-layout: default
-title: Albums
-heading: Album Ratings
----
-<p>{{ site.data.albums | size }} albums rated out of 10. To add or change one, edit <code>_data/albums.csv</code> (columns: <code>rating,album,artist</code>).</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != '/' and page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav" aria-label="Main">
+      {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
 
-<input type="search" id="album-search" placeholder="Search albums or artists..." aria-label="Search albums or artists">
+  <main class="container">
+    {% unless page.url == '/' %}
+      <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+    {% endunless %}
+    {{ content }}
+  </main>
 
-{% assign ratings = "10,9,8,7,6,5,4,3,2,1,0" | split: "," %}
-{% for r in ratings %}
-  {% assign group = site.data.albums | where: "rating", r %}
-  {% if group.size > 0 %}
-  <section class="rating-group">
-    <h2>{{ r }}/10 <span class="small">({{ group.size }})</span></h2>
-    <ul class="albums">
-    {% for a in group %}
-      <li><span class="album">{{ a.album }}</span> <span class="artist">{{ a.artist }}</span></li>
-    {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-{% endfor %}
-
-<script>
-document.getElementById('album-search').addEventListener('input', function () {
-  var q = this.value.toLowerCase();
-  document.querySelectorAll('.rating-group').forEach(function (g) {
-    var any = false;
-    g.querySelectorAll('li').forEach(function (li) {
-      var show = li.textContent.toLowerCase().indexOf(q) !== -1;
-      li.style.display = show ? '' : 'none';
-      if (show) any = true;
-    });
-    g.style.display = any ? '' : 'none';
-  });
-});
-</script>
+  <footer class="footer">
+    <a href="{{ site.github }}">GitHub</a> · <a href="mailto:{{ site.email }}">Email</a>
+  </footer>
+</body>
+</html>
