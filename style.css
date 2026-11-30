@@ -2,9 +2,17 @@
   --bg: #fafafa; --surface: #fff; --text: #1f2328; --muted: #656d76;
   --border: #e4e7eb; --accent: #2563eb; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.04);
 }
+/* Dark by system preference, unless the visitor explicitly chose light */
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0f1115; --surface: #171a21; --text: #e6e8eb; --muted: #9aa3ad;
-          --border: #272c36; --accent: #6ea0ff; --shadow: none; }
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #171a21; --text: #e6e8eb; --muted: #9aa3ad;
+    --border: #272c36; --accent: #6ea0ff; --shadow: none;
+  }
+}
+/* Dark by explicit choice */
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a21; --text: #e6e8eb; --muted: #9aa3ad;
+  --border: #272c36; --accent: #6ea0ff; --shadow: none;
 }
 * { box-sizing: border-box; }
 html { overflow-y: scroll; } /* stops the nav shifting when a page has no scrollbar */
@@ -104,3 +112,13 @@ ol.pubs li { margin: 12px 0; }
 .panel p:last-child { margin-bottom: 0; }
 ul.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 ul.tags li { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
+
+/* Theme toggle (button is added to .site-header by theme.js) */
+.theme-toggle {
+  position: absolute; top: 10px; right: 12px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  width: 34px; height: 34px; font-size: 16px; line-height: 1; cursor: pointer;
+  transition: border-color .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
