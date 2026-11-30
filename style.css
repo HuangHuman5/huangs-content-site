@@ -122,3 +122,10 @@ ul.tags li { background: var(--bg); border: 1px solid var(--border); border-radi
   transition: border-color .15s;
 }
 .theme-toggle:hover { border-color: var(--accent); }
+
+/* Contact photo */
+.contact-photo {
+  display: block; width: 180px; height: 180px; max-width: 100%;
+  object-fit: cover; border-radius: 50%;
+  margin: 0 0 20px; box-shadow: var(--shadow);
+}

@@ -24,8 +24,9 @@ title: Albums
         data-artist="{{ a.artist | downcase | escape }}">
       <div class="cover">
         <img src="{{ '/album-covers/' | append: slug | append: '.jpg' | relative_url }}"
-             alt="{{ a.album | escape }} cover" loading="lazy"
-             onerror="this.parentNode.classList.add('no-cover');this.remove()">
+          alt="{{ a.album | escape }} cover" loading="lazy"
+          data-artist="{{ a.artist | escape }}" data-album="{{ a.album | escape }}"
+          onerror="window.fetchCover && fetchCover(this)">
         <span class="placeholder" aria-hidden="true">♪</span>
         <span class="badge">{{ a.rating }}</span>
       </div>
